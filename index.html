@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情報Ⅰ 第4回 第3問｜うるう年・曜日計算シミュレーター</title>
+<style>
+:root{--navy:#17334b;--blue:#147b9d;--cyan:#e3f4f7;--ink:#193145;--line:#d6e2e9;--bg:#f1f6f9;--gold:#fff1c8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans JP","Yu Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:19px max(22px,calc((100vw - 1460px)/2));}header h1{font-size:clamp(20px,2.4vw,29px);margin:0}header p{margin:3px 0 0;color:#c8dce6;font-size:14px}main{max-width:1460px;margin:auto;padding:20px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:8px 13px;font-weight:600}button:hover{background:#e7f3f8}button:disabled{opacity:.4;cursor:default}button.primary,.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}.tabs,.controls,.inputs,.examples{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.tabs{margin-bottom:14px}.tabs button{flex:1;min-width:160px;text-align:center;padding:12px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 4px #1a3b5310}.settings{margin-bottom:14px}.inputs label{display:flex;align-items:center;gap:6px;font-weight:600}.inputs input{width:100px;padding:7px;border:1px solid #a7bac7;border-radius:6px}.inputs input.small{width:65px}.examples{margin-top:10px}.examples button{font-size:13px;padding:4px 9px}.muted{color:#5c7181;font-size:13px}.err{color:#ad2432;font-weight:bold;min-height:1.5em}.controls{margin-bottom:12px}.controls .spacer{flex:1}.controls select{padding:6px;border:1px solid var(--line);border-radius:6px;background:white}.seek{display:flex;align-items:center;gap:12px;margin-bottom:14px}.seek input{flex:1;accent-color:var(--blue)}.seek span{font-variant-numeric:tabular-nums;min-width:100px;text-align:right}.layout{display:grid;grid-template-columns:minmax(450px,1.12fr) minmax(330px,1fr);gap:14px;align-items:start}.right{display:grid;gap:14px}.card h2{font-size:17px;margin:0 0 12px}.code{overflow-x:auto;font:14px/1.65 Consolas,"Noto Sans Mono CJK JP","Yu Gothic",monospace;white-space:pre}.line{border-left:4px solid transparent;padding:4px 7px;border-radius:3px;display:flex;gap:10px}.line .no{color:#718594;min-width:27px;user-select:none}.line.active{background:#fff0bf;border-left-color:#e6a11e;font-weight:700;color:#583700}.line.done .no{color:#16819a}.note{background:var(--cyan);border-left:4px solid var(--blue);padding:12px;border-radius:4px;min-height:70px}.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px;margin:10px 0}.var{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#f8fafb}.var.changed{background:var(--gold);border-color:#e2af45}.var small{display:block;color:#546d7d}.var strong{font-size:21px;font-variant-numeric:tabular-nums}.arrays{display:grid;gap:10px}.arr{display:flex;flex-wrap:wrap;gap:4px}.cell{min-width:34px;text-align:center;border:1px solid var(--line);border-radius:4px;padding:3px 5px}.cell small{display:block;font-size:11px;color:#6a8495}.cell.sel{background:var(--blue);color:#fff}.cell.sel small{color:#e5f7ff}.logic{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}.logic div{background:#eef4f7;padding:6px;border-radius:6px;text-align:center;font-size:13px}.logic b{display:block}.logic .yes{background:#d6f1e1;color:#14643e}.logic .nope{background:#f9e6e4;color:#9a3c33}.output{white-space:pre-wrap;background:#17334b;color:#f3fbff;border-radius:8px;min-height:86px;max-height:235px;overflow:auto;padding:12px;font:14px/1.55 Consolas,"Yu Gothic",monospace}.result{font-size:22px;font-weight:700;color:#126b89;margin-top:9px}.formula{padding:9px;background:#eef5f8;border-radius:6px;font-size:14px}.foot{margin-top:17px;color:#60788a;font-size:13px}.hidden{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:10px}.code{font-size:12px}.card{padding:12px}.tabs button{min-width:110px;font-size:13px}}
+</style></head>
+<body><header><h1>第3問　うるう年・曜日計算</h1><p>2027 情報Ⅰ 第4回 ｜ 完成したプログラムを1行ずつ実行して確認する</p></header>
+<main>
+<nav class="tabs" aria-label="プログラム選択"><button class="tab active" data-p="1">プログラム1　うるう年判定</button><button class="tab" data-p="2">プログラム2　回数集計</button><button class="tab" data-p="3">プログラム3　曜日計算</button></nav>
+<section class="card settings"><div class="inputs"><label>西暦 <input id="year" type="number" min="1" max="9999" value="2024"> 年</label><label class="date hidden"><input id="month" class="small" type="number" min="1" max="12" value="2"> 月</label><label class="date hidden"><input id="day" class="small" type="number" min="1" max="31" value="29"> 日</label><button class="primary" id="build">入力を反映・最初から</button><span id="range" class="muted"></span></div><div id="examples" class="examples"></div><div id="error" class="err" role="alert"></div></section>
+<div class="controls"><button id="reset">⏮ 最初</button><button id="prev">◀ 戻る</button><button id="next" class="primary">次の行 ▶</button><button id="play">▶ 自動実行</button><button id="end">最後へ ⏭</button><div class="spacer"></div><label>速度 <select id="speed"><option value="1000">ゆっくり</option><option selected value="450">標準</option><option value="120">速い</option><option value="30">とても速い</option></select></label></div>
+<div class="seek"><input id="seek" type="range" min="0" max="1" value="0" aria-label="実行ステップ"><span id="progress"></span></div>
+<div class="layout"><section class="card"><h2 id="codeTitle">完成プログラム</h2><div id="code" class="code" tabindex="0"></div><p class="muted">黄色：実行した行（分岐により実行されない行もある）。配列の添字は1から始まる。</p></section>
+<div class="right"><section class="card"><h2>実行内容</h2><div class="note" id="note"></div><div id="logic" class="logic"></div><div id="vars" class="vars"></div><div id="arrays" class="arrays"></div><div id="formula" class="formula hidden"></div></section>
+<section class="card"><h2>表示結果</h2><div id="out" class="output"></div><div class="result" id="result" aria-live="polite"></div></section></div></div>
+<p class="foot">問題の考え方に従って実行する教材です。プログラム2・3は基準年2008年以降（この教材では2400年まで）、プログラム1は1～9999年のグレゴリオ暦の規則で判定します。実在する日付のみ入力できます。</p>
+</main>
+<script>
+'use strict';
+const MON=[31,28,31,30,31,30,31,31,30,31,30,31], WEEK=['月','火','水','木','金','土','日'];
+const leap=y=>y%400===0||(y%4===0&&y%100!==0);
+const C={
+1:['表示する("年を西暦で入力してください")','y = 【外部からの入力】','もし y % 4 != 0 ならば:','    表示する("平年です")','そうでなくもし y % 100 != 0 ならば:','    表示する("うるう年です")','そうでなくもし y % 400 != 0 ならば:','    表示する("平年です")','そうでなければ:','    表示する("うるう年です")'],
+2:['表示する("年を西暦で入力してください")','y = 【外部からの入力】','count = 0','n を 2008 から y まで 1 ずつ増やしながら繰り返す:','    もし (n % 400 == 0) or (n % 4 == 0 and n % 100 != 0) ならば:','        count = count + 1','        表示する(n, "うるう年")','    そうでなければ:','        表示する(n, "平年")','表示する("うるう年は", count, "回ありました")'],
+3:['表示する("年(西暦)を整数で入力してください")','y = 【外部からの入力】','表示する("月を整数で入力してください")','m = 【外部からの入力】','表示する("日を整数で入力してください")','d = 【外部からの入力】','Mon = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]','Week = ["月", "火", "水", "木", "金", "土", "日"]','year = 365, count = 0, day = 0','n を 2008 から y まで 1 ずつ増やしながら繰り返す:','    もし (n % 400 == 0) or (n % 4 == 0 and n % 100 != 0) ならば:','        count = count + 1','        もし m <= 2 and n == y:','            count = count - 1','i を 1 から m - 1 まで 1 ずつ増やしながら繰り返す:','    day = day + Mon[i]','day = day + count + d + (y - 2008) * year','w = day % 7 + 1','表示する(y, "年", m, "月", d, "日は", Week[w], "曜日です")']
+};
+// UIとテストで共通のトレース生成。各ステップは実行直後の状態を保持。
+function makeTrace(p,y,m,d){
+ let v={},out=[],note='',result='',formula='',logicYear=null,mon=false,week=false,selMon=0,selWeek=0;const steps=[];
+ function push(line,n,patch={},extra={}){const old={...v};Object.assign(v,patch);note=n;if('print'in extra)out.push(extra.print);if('result'in extra)result=extra.result;if('logic'in extra)logicYear=extra.logic;if('formula'in extra)formula=extra.formula;if('mon'in extra)mon=extra.mon;if('week'in extra)week=extra.week;if('selMon'in extra)selMon=extra.selMon;if('selWeek'in extra)selWeek=extra.selWeek;steps.push({line,note,vars:{...v},changed:Object.keys(patch).filter(k=>old[k]!==v[k]),out:[...out],result,formula,logicYear,mon,week,selMon,selWeek});}
+ push(0,'準備完了。「次の行」で実行を開始します。');
+ push(1,'入力を求める。',{}, {print:p===3?'年(西暦)を整数で入力してください':'年を西暦で入力してください'});
+ push(2,'入力された西暦を変数 y に代入。',{y});
+ if(p===1){
+   let a=y%4!==0;push(3,`${y} % 4 = ${y%4} → 条件は ${a?'真':'偽'}。`,{}, {logic:y});
+   if(a)push(4,'4で割り切れないので平年。',{}, {print:'平年です',result:y+'年は平年'});
+   else {let b=y%100!==0;push(5,`${y} % 100 = ${y%100} → 条件は ${b?'真':'偽'}。`);
+     if(b)push(6,'4で割り切れ、100では割り切れないのでうるう年。',{}, {print:'うるう年です',result:y+'年はうるう年'});
+     else {let c=y%400!==0;push(7,`${y} % 400 = ${y%400} → 条件は ${c?'真':'偽'}。`);
+       if(c)push(8,'100で割り切れ、400で割り切れないので平年。',{}, {print:'平年です',result:y+'年は平年'});
+       else {push(9,'すべての条件が偽。400で割り切れる。');push(10,'うるう年と表示。',{}, {print:'うるう年です',result:y+'年はうるう年'});}
+     }
+   }
+ }else if(p===2){
+   push(3,'回数を0で初期化。',{count:0});
+   for(let n=2008;n<=y;n++){push(4,`${n}年を調べる。`,{n},{logic:n});let l=leap(n);push(5,`400の倍数、または4の倍数かつ100の倍数でない → ${l?'真':'偽'}。`);if(l){push(6,'うるう年なので回数を1増やす。',{count:v.count+1});push(7,n+'年はうるう年。',{}, {print:n+' うるう年'});}else{push(8,'条件が偽なので else に進む。');push(9,n+'年は平年。',{}, {print:n+' 平年'});}}
+   push(10,'2008年から入力年までの集計結果を表示する。',{}, {print:'うるう年は '+v.count+' 回ありました',result:'うるう年：'+v.count+'回'});
+ }else{
+   push(3,'月の入力を求める。',{}, {print:'月を整数で入力してください'});push(4,'入力された月を m に代入。',{m});
+   push(5,'日の入力を求める。',{}, {print:'日を整数で入力してください'});push(6,'入力された日を d に代入。',{d});
+   push(7,'各月の平年の日数を配列 Mon に格納。',{}, {mon:true});
+   push(8,'月曜を添字1として曜日を格納。',{}, {week:true});
+   push(9,'平年の日数と回数、日数の合計を初期化。',{year:365,count:0,day:0});
+   for(let n=2008;n<=y;n++){push(10,`${n}年を調べる。`,{n},{logic:n});let l=leap(n);push(11,`うるう年の条件：${l?'真':'偽'}。`);if(l){push(12,'うるう年を1回加算。',{count:v.count+1});let adjust=m<=2&&n===y;push(13,`入力月が1・2月、かつ入力年と調査年が同じか → ${adjust?'真':'偽'}。`);if(adjust)push(14,'入力年の2月末までなので、先ほど加えた1回を取り消す。',{count:v.count-1});}}
+   for(let i=1;i<m;i++){push(15,`${i}月の日数を足す準備。`,{i},{selMon:i,logic:null});push(16,`${v.day} + Mon[${i}] (${MON[i-1]}日) = ${v.day+MON[i-1]}日。`,{day:v.day+MON[i-1]});}
+   let formulaText=`前月まで ${v.day} + うるう年加算 ${v.count} + 日 ${d} + (${y} − 2008) × 365 = ${v.day+v.count+d+(y-2008)*365} 日`;
+   push(17,'基準日を1日目として、指定日までの日数を合計。',{day:v.day+v.count+d+(y-2008)*365},{formula:formulaText,logic:null,selMon:0});
+   push(18,`day % 7 = ${v.day%7}、1を足すと w = ${v.day%7+1}。`,{w:v.day%7+1},{selWeek:v.day%7+1});
+   let resultText=`${y}年${m}月${d}日は${WEEK[v.w-1]}曜日です`;push(19,`Week[${v.w}] は「${WEEK[v.w-1]}」。`,{}, {print:resultText,result:resultText});
+ }
+ return steps;
+}
+const $=id=>document.getElementById(id);
+let p=1,steps=[],idx=0,timer=null;
+const labels={y:'入力年',m:'入力月',d:'入力日',n:'調べる年',count:'うるう年回数',i:'月の添字',day:'日数合計',year:'平年の日数',w:'曜日の添字'};
+function elem(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ 自動実行';}
+function setStep(i){idx=Math.max(0,Math.min(i,steps.length-1));render();if(idx===steps.length-1)stop();}
+function render(){
+ const s=steps[idx];if(!s)return;
+ $('codeTitle').textContent='プログラム'+p+'（解答を補完済み）';
+ $('code').querySelectorAll('.line').forEach((el,i)=>{el.classList.toggle('active',i+1===s.line);el.classList.toggle('done',i+1<s.line);});
+ $('note').textContent=s.note;$('logic').replaceChildren();
+ if(s.logicYear!==null){for(const k of [4,100,400]){let r=s.logicYear%k;const e=elem('div',r===0?'yes':'nope');e.append(elem('span','',s.logicYear+' % '+k),elem('b','',r+'（'+(r===0?'割り切れる':'割り切れない')+'）'));$('logic').append(e);}}
+ $('logic').classList.toggle('hidden',s.logicYear===null);
+ $('vars').replaceChildren();for(const [k,val] of Object.entries(s.vars)){const e=elem('div','var'+(s.changed.includes(k)?' changed':''));e.append(elem('small','',k+'｜'+labels[k]),elem('strong','',String(val)));$('vars').append(e);}
+ $('arrays').replaceChildren();for(const [show,name,data,sel] of [[s.mon,'Mon（平年の月別日数）',MON,s.selMon],[s.week,'Week（曜日）',WEEK,s.selWeek]])if(show){let a=elem('div','');a.append(elem('div','muted',name));let cells=elem('div','arr');data.forEach((v,j)=>{let c=elem('div','cell'+(sel===j+1?' sel':''));c.append(elem('small','',String(j+1)),elem('b','',String(v)));cells.append(c);});a.append(cells);$('arrays').append(a);}
+ $('formula').textContent=s.formula;$('formula').classList.toggle('hidden',!s.formula);
+ $('out').textContent=s.out.join('\n')||'（まだ表示はありません）';$('out').scrollTop=$('out').scrollHeight;$('result').textContent=s.result;
+ $('progress').textContent=idx+' / '+(steps.length-1);$('seek').max=steps.length-1;$('seek').value=idx;$('prev').disabled=idx===0;$('reset').disabled=idx===0;$('next').disabled=idx===steps.length-1;$('end').disabled=idx===steps.length-1;$('play').disabled=idx===steps.length-1;
+}
+function readInput(){let y=Number($('year').value),m=Number($('month').value),d=Number($('day').value);if(!Number.isInteger(y)||y<(p===1?1:2008)||y>(p===1?9999:2400))throw Error(p===1?'西暦を1～9999の整数で入力してください。':'西暦を2008～2400の整数で入力してください。');if(p===3){if(!Number.isInteger(m)||m<1||m>12)throw Error('月は1～12の整数にしてください。');let max=MON[m-1]+(m===2&&leap(y)?1:0);if(!Number.isInteger(d)||d<1||d>max)throw Error('その月の日は1～'+max+'の整数で入力してください。');}return [y,m,d];}
+function build(){stop();try{let vals=readInput();$('error').textContent='';steps=makeTrace(p,...vals);$('code').replaceChildren();C[p].forEach((v,j)=>{let e=elem('div','line');e.append(elem('span','no','('+String(j+1).padStart(2,'0')+')'),elem('span','',v));$('code').append(e);});setStep(0);}catch(e){$('error').textContent=e.message;}}
+function examples(){let arr=p===1?[[2023],[2024],[2100],[2400]]:p===2?[[2008],[2024],[2100],[2400]]:[[2008,1,1],[2024,2,29],[2024,3,1],[2100,3,1],[2400,2,29]];$('examples').replaceChildren(elem('span','muted','確認例：'));arr.forEach(a=>{let b=elem('button','',a.length===1?a[0]+'年':a.join('/'));b.onclick=()=>{$('year').value=a[0];if(a.length===3){$('month').value=a[1];$('day').value=a[2];}build();};$('examples').append(b);});}
+function switchProgram(n){stop();p=n;document.querySelectorAll('.tab').forEach(el=>{let active=Number(el.dataset.p)===p;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});document.querySelectorAll('.date').forEach(el=>el.classList.toggle('hidden',p!==3));$('year').min=p===1?1:2008;$('year').max=p===1?9999:2400;$('range').textContent=p===1?'1～9999年':'2008～2400年';let y=Number($('year').value);if(y<Number($('year').min)||y>Number($('year').max)||!Number.isInteger(y))$('year').value=2024;if(p===3){let m=Number($('month').value),d=Number($('day').value);if(m<1||m>12||d<1||d>MON[m-1]+(m===2&&leap(Number($('year').value))?1:0)){$('month').value=3;$('day').value=1;}}examples();build();}
+document.querySelectorAll('.tab').forEach(el=>el.onclick=()=>switchProgram(Number(el.dataset.p)));
+$('build').onclick=build;$('next').onclick=()=>{stop();setStep(idx+1)};$('prev').onclick=()=>{stop();setStep(idx-1)};$('reset').onclick=()=>{stop();setStep(0)};$('end').onclick=()=>{stop();setStep(steps.length-1)};$('seek').oninput=e=>{stop();setStep(Number(e.target.value));};
+function play(){if(timer!==null){stop();return;}if(idx===steps.length-1)return;$('play').textContent='⏸ 一時停止';timer=setInterval(()=>setStep(idx+1),Number($('speed').value));}
+$('play').onclick=play;$('speed').onchange=()=>{if(timer!==null){stop();play();}};for(const id of ['year','month','day'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')build();});
+switchProgram(1);
+</script></body></html>
